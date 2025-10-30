@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reflectie Portfolio</title>
+  <script></script>
+  <style>
+    @font-face {
+        font-family: 'SF Pro Display';
+        src: url('sf-pro-display/SFPRODISPLAYMEDIUM.otf') format('opentype');
+        font-weight: 500;
+        font-style: normal;
+    }
+
+    @font-face {
+        font-family: 'SF Pro Display';
+        src: url('sf-pro-display/SFPRODISPLAYBOLD.otf') format('opentype');
+        font-weight: 700;
+        font-style: normal;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #111;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin: 60px 0 40px;
+      background: linear-gradient(135deg, #ffffff, #f8f9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    h1::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+      border-radius: 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-areas:
+        "positief positief positief positief positief talenten talenten talenten minderGoed minderGoed minderGoed minderGoed"
+        "volgend volgend volgend volgend geleerd geleerd geleerd geleerd leuk leuk leuk leuk"
+        "minst minst minst minst minst minst veranderen veranderen veranderen veranderen veranderen veranderen";
+      gap: 20px;
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto 80px;
+      padding: 20px;
+    }
+
+    section {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      padding: 45px 35px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.12),
+        0 2px 8px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      
+      /* Animatie eigenschappen */
+      opacity: 0;
+      transform: translateY(50px);
+      animation-fill-mode: forwards;
+    }
+
+    section.animate {
+      animation: slideInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    section:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.15),
+        0 8px 16px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    section:hover::before {
+      opacity: 1;
+    }
+
+    .minder-goed .p{
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 60px;
+    }
+
+    .positief { grid-area: positief; }
+    .positief h2::before { background: linear-gradient(135deg, #48bb78, #38b2ac); }
+
+    .talenten { grid-area: talenten; }
+    .talenten h2::before { background: linear-gradient(135deg, #6366f1, #7c4ba2); }
+
+    .minder-goed { grid-area: minderGoed; }
+    .minder-goed h2::before { background: linear-gradient(135deg, #f56565, #fb923c); }
+
+    .volgend { grid-area: volgend; }
+    .volgend h2::before { background: linear-gradient(135deg, #3b82f6, #10b981); }
+
+    .geleerd { grid-area: geleerd; }
+    .geleerd h2::before { background: linear-gradient(135deg, #8b4513, #f59e0b); }
+
+    .leuk { grid-area: leuk; }
+    .leuk h2::before { background: linear-gradient(135deg, #ec4899, #a855f7); }
+
+    .minst { grid-area: minst; }
+    .minst h2::before { background: linear-gradient(135deg, #6b7280, #4b5563); }
+
+    .veranderen { grid-area: veranderen; }
+    .veranderen h2::before { background: linear-gradient(135deg, #22c55e, #14b8a6); }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #1a202c;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    h2::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 60%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 2px;
+    }
+
+    p {
+      font-size: 1rem;
+      color: #2d3748;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.8);
+      background: rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 1200px) {
+      .grid {
+        grid-template-columns: repeat(8, 1fr);
+        grid-template-areas:
+          "positief positief positief positief talenten talenten talenten talenten"
+          "minderGoed minderGoed minderGoed minderGoed minderGoed minderGoed minderGoed minderGoed"
+          "volgend volgend volgend volgend geleerd geleerd geleerd geleerd"
+          "leuk leuk leuk leuk minst minst minst minst"
+          "veranderen veranderen veranderen veranderen veranderen veranderen veranderen veranderen";
+      }
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-areas:
+          "positief positief positief positief"
+          "talenten talenten minderGoed minderGoed"
+          "volgend volgend volgend volgend"
+          "geleerd geleerd geleerd geleerd"
+          "leuk leuk minst minst"
+          "veranderen veranderen veranderen veranderen";
+        gap: 15px;
+        padding: 15px;
+      }
+      
+      section {
+        padding: 30px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "positief"
+          "talenten"
+          "minderGoed"
+          "volgend"
+          "geleerd"
+          "leuk"
+          "minst"
+          "veranderen";
+        gap: 12px;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Reflectie op mijn Portfolio</h1>
+
+  <div class="grid">
+    <section class="positief">
+      <h2>Drie positieve punten</h2>
+      <p>1. Ik heb mijn creativiteit goed gebruikt bij het maken van mijn portfolio<br>
+         2. Ik heb vragen gesteld en daarom heb ik meer inzicht gekregen in wat ik zegmaar ga maken.<br>
+         3. Ik heb logisch nagedacht en het niet te ingewikkeld gemaakt.</p>
+    </section>
+
+    <section class="talenten">
+      <h2>Persoonlijke talenten</h2>
+      <p>Ik heb mijn codeer "skills" toegepast bij het maken van mijn portfolio. Het is heel simpel en niet supermooi omdat ik niet heel veel tijd heb.</p>
+    </section>
+
+    <section class="minder-goed">
+      <h2>Minder goed gelukt</h2>
+      <div class="p">
+        <p>1. ik kwam een beetje last-minute met mijn idee om een website te maken, dus ik had er niet veel tijd voor.<br>
+           2. Soms heb ik het misschien te kort samengevat opgeschreven.</p>
+
+      </div>
+    </section>
+
+    <section class="volgend">
+      <h2>Volgende keer anders</h2>
+      <p>Ik kan de volgende keer misschien beter een soort mini planning maken waardoor ik meer overzicht heb op wat ik wanneer ga doen.</p>
+    </section>
+
+    <section class="geleerd">
+      <h2>Wat ik over mezelf heb geleerd</h2>
+      <p>Ik heb geleerd dat ik eigenlijk op sommige dingn meer wil focussen dan op andere waardoor het misschien een beetje inconsistent overkomt.</p>
+    </section>
+
+    <section class="leuk">
+      <h2>Leukste opdracht</h2>
+      <p>De portfolio natuurlijk, daar kon ik iets doen wat ik zelf ook leuk vind.</p>
+    </section>
+
+    <section class="minst">
+      <h2>Minst leuke opdracht</h2>
+      <p>Ik vond het uitrekenen van energielabels niet zo leuk, dat was gewoon time-consuming.</p>
+    </section>
+
+    <section class="veranderen">
+      <h2>Wat ik zou veranderen</h2>
+      <p>Volgende keer misschien iets meer de tijd nemen voor sommige opdrachten.</p>
+    </section>
+  </div>
+
+  <footer>
+    © 2025 Mijn Portfolio Reflectie
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
